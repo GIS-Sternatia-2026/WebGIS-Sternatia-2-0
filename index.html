@@ -94,6 +94,11 @@ body {font-family: "Segoe UI",Arial,sans-serif;}
 .st-vincoli table{width:100%;border-collapse:collapse;font-size:12px}
 .st-vincoli th,.st-vincoli td{border-bottom:1px solid #d9e2e5;text-align:left;padding:6px 4px;vertical-align:top}
 .st-vincoli a{color:#095f7b}
+.st-vincoli-status{display:block;padding:7px 9px;border-radius:5px;margin:5px 0 9px;font-size:12px;background:#f4f7f8}
+.st-vincoli-status strong{display:block}
+.st-vincoli-status.st-active strong{color:#a32222}
+.st-vincoli-status.st-expired strong{color:#17643a}
+
 </style>
 </head>
     <body>
@@ -398,6 +403,17 @@ map.addLayer(layer_GoogleSatellite_0);
         });
         bounds_group.addLayer(layer_Particelle_incendiate_2);
         map.addLayer(layer_Particelle_incendiate_2);
+        // Calcolo indicativo dei termini, non certificazione giuridica.
+        function stVincoliDate() {
+            var parts = new Intl.DateTimeFormat('it-IT', {timeZone:'Europe/Rome', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+            var p = {}; parts.forEach(function(x){p[x.type]=x.value;});
+            return {key:Number(p.year+p.month+p.day), label:p.day+'/'+p.month+'/'+p.year};
+        }
+        function stVincoliStatus(years, today) {
+            var year = 2017 + years;
+            var expired = today.key > year * 10000 + 731;
+            return '<div class="st-vincoli-status ' + (expired ? 'st-expired' : 'st-active') + '"><strong>' + (expired ? '✓ Termine decorso' : '● Termine non decorso') + '</strong>Scadenza teorica: 31/07/' + year + '</div>';
+        }
         function pop_inc_Sternatia_2017_3(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -460,28 +476,35 @@ map.addLayer(layer_GoogleSatellite_0);
                     </tr>\
                 </table>';
             // Quadro normativo divulgativo: le durate non certificano l'applicabilità al singolo terreno.
-            var vincoliHtml = '<section class="st-vincoli">' +
+            function buildVincoliHtml() {
+            var today = stVincoliDate();
+            return '<section class="st-vincoli">' +
               '<h3>🔥 Divieti dopo incendio — quadro normativo</h3>' +
               '<p><strong>Incendio:</strong> 31/07/2017. <strong>Ordinanza comunale richiamata:</strong> n. 33, pubblicata il 30/06/2021.</p>' +
               '<p class="st-vincoli-warning">⚠️ La pubblicazione dell’ordinanza non coincide necessariamente con la decorrenza dei divieti. Le durate indicate sono quelle previste dalle norme richiamate, soggette a presupposti, deroghe e modifiche legislative. Questa scheda non certifica lo stato dei vincoli sulla particella.</p>' +
+              '<p><strong>Situazione temporale al:</strong> <span class="st-vincoli-date">' + today.label + '</span></p>' +
               '<h4>15 ANNI — Destinazione d’uso</h4>' +
+              stVincoliStatus(15, today) +
               '<p>Divieto di destinazione d’uso diversa da quella preesistente all’incendio per zone boscate e pascoli percorsi dal fuoco. <small>(L. 353/2000, art. 10, comma 1)</small></p>' +
               '<h4>10 ANNI — Edificazioni, pascolo nei boschi e caccia</h4>' +
+              stVincoliStatus(10, today) +
               '<p>Divieto di realizzare edifici, strutture e infrastrutture per insediamenti civili o attività produttive, salvo le eccezioni di legge; divieto di pascolo e caccia sui soprassuoli delle zone boscate percorse dal fuoco. <small>(L. 353/2000, art. 10, comma 1; verificare le modifiche successive)</small></p>' +
               '<h4>5 ANNI — Rimboschimenti e raccolta</h4>' +
+              stVincoliStatus(5, today) +
               '<p>Divieto di attività di rimboschimento e ingegneria ambientale finanziate con risorse pubbliche, salvo autorizzazioni previste dalla legge. <small>(L. 353/2000, art. 10, comma 1)</small></p>' +
               '<p>Divieto di raccolta di frutti spontanei, germogli eduli, asparagi, funghi e lumache nelle zone boscate e nei pascoli percorsi dal fuoco. <small>(L.R. Puglia 38/2016, art. 5, comma 1)</small></p>' +
               '<h4>3 ANNI — Pascolo su soprassuoli a pascolo</h4>' +
+              stVincoliStatus(3, today) +
               '<p>Divieto regionale di pascolo sui soprassuoli a pascolo percorsi da incendio, secondo i presupposti dell’art. 5, comma 2, L.R. Puglia 38/2016. Verificare l’eventuale disciplina successiva più restrittiva.</p>' +
               '<p><strong>Riferimenti:</strong> <a href="https://www.parlamento.it/parlam/leggi/00353l.htm" target="_blank" rel="noopener noreferrer">L. 353/2000, art. 10 ↗</a> · <a href="https://bussolanormativa.consiglio.puglia.it/public/Leges/LeggeNavscroll.aspx?id=12862" target="_blank" rel="noopener noreferrer">L.R. Puglia 38/2016, art. 5 ↗</a></p>' +
               '<p><small>Per il caso concreto consultare il catasto incendi, l’ordinanza, la disciplina vigente e gli uffici competenti. Verificare anche la L.R. Puglia 1/2023 e successive modifiche.</small></p>' +
               '</section>';
+            }
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-            content += vincoliHtml;
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
+            layer.on('popupopen', function(e) {
+                addClassToPopupIfMedia(content, e.popup);
+            });
+            layer.bindPopup(function() { return content + buildVincoliHtml(); }, { maxHeight: 400 });
         }
 
         var pattern_inc_Sternatia_2017_3_0 = new L.StripePattern({

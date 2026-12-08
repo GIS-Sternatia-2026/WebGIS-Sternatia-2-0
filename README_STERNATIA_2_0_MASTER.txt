@@ -26,8 +26,8 @@ Aprire index.html con Firefox, anche tramite doppio clic. L'esportazione qgis2we
 - Scheda informativa dei vincoli associata al layer inc_Sternatia_2017.
 
 5. VINCOLI: ATTENZIONE ALLE DATE
-La scheda richiama l'art. 10 della legge 353/2000, la legislazione regionale pugliese e l'Ordinanza del Comune di Sternatia n. 33 del 30/06/2021. La data di pubblicazione dell'ordinanza è stata confermata dall'utente, ma ciò NON dimostra che ogni divieto decorra da quella data.
-Le durate o le eventuali date calcolate visualizzate nel WebGIS sono indicative: non attestano l'esistenza, l'effettiva decorrenza, la cessazione o l'applicabilità del vincolo a una specifica particella. Verificare il testo integrale dell'ordinanza, la normativa vigente, la categoria del soprassuolo e gli atti ufficiali prima di pubblicare indicazioni come «ATTIVO» o «SCADUTO».
+La scheda richiama l'art. 10 della legge 353/2000, la legislazione regionale pugliese e la deliberazione della Giunta Comunale di Sternatia n. 33 del 30/06/2021. La deliberazione è stata pubblicata il 01/07/2021, ma ciò NON dimostra che ogni divieto decorra da quella data.
+Le durate o le eventuali date calcolate visualizzate nel WebGIS sono indicative: non attestano l'esistenza, l'effettiva decorrenza, la cessazione o l'applicabilità del vincolo a una specifica particella. Verificare il testo integrale della deliberazione, la normativa vigente, la categoria del soprassuolo e gli atti ufficiali prima di pubblicare indicazioni come «ATTIVO» o «SCADUTO».
 Riferimenti istituzionali:
 Legge 353/2000: https://www.parlamento.it/parlam/leggi/00353l.htm
 Normativa Regione Puglia: https://bussolanormativa.consiglio.puglia.it/public/Leges/LeggeNavscroll.aspx?id=12862

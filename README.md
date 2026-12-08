@@ -20,7 +20,7 @@ Progetto autonomo di divulgazione cartografica dedicato al territorio di Sternat
 
 ## Quadro normativo
 
-La scheda richiama l'art. 10 della legge 353/2000, la normativa regionale pugliese e l'ordinanza comunale n. 33, pubblicata il 30 giugno 2021, antecedente alla legge 8 novembre 2021, n. 155. La pubblicazione dell'ordinanza non coincide necessariamente con la decorrenza dei divieti. Le indicazioni temporali non certificano lo stato dei vincoli sulle singole particelle.
+La scheda richiama l'art. 10 della legge 353/2000, la normativa regionale pugliese e la deliberazione della Giunta Comunale di Sternatia n. 33 del 30 giugno 2021, pubblicata il 1 luglio 2021, antecedente alla legge 8 novembre 2021, n. 155. La pubblicazione della deliberazione non coincide necessariamente con la decorrenza dei divieti. Le indicazioni temporali non certificano lo stato dei vincoli sulle singole particelle.
 
 - [Legge 353/2000](https://www.parlamento.it/parlam/leggi/00353l.htm)
 - [Normativa regionale pugliese](https://bussolanormativa.consiglio.puglia.it/public/Leges/LeggeNavscroll.aspx?id=12862)
